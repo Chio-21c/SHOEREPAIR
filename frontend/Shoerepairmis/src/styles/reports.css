@@ -1,0 +1,147 @@
+/* ============================= */
+/* Reports Container */
+/* ============================= */
+.reports-container {
+  margin-left: 240px; /* expanded sidebar width */
+  padding: 24px;
+  transition: margin-left 0.3s ease;
+  background-color: #f9fafb;
+  min-height: 100vh;
+}
+
+/* Collapsed sidebar adjustment */
+.sidebar.collapsed ~ .reports-container {
+  margin-left: 80px; /* collapsed sidebar width */
+}
+
+.reports-container h2 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #1f2937;
+}
+
+/* ============================= */
+/* Download Button */
+/* ============================= */
+.reports-container button {
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-bottom: 16px;
+  transition: background-color 0.2s ease;
+}
+
+.reports-container button:hover {
+  background-color: #1e40af;
+}
+
+/* ============================= */
+/* Table Styling */
+/* ============================= */
+.reports-container table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.reports-container th,
+.reports-container td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 14px;
+}
+
+.reports-container th {
+  background-color: #f3f4f6;
+  font-weight: 600;
+  color: #374151;
+}
+
+.reports-container tr:hover {
+  background-color: #f9fafb;
+}
+
+/* ============================= */
+/* Responsive Tweaks */
+/* ============================= */
+@media (max-width: 1024px) {
+  .reports-container {
+    margin-left: 200px;
+    padding: 20px;
+  }
+  .sidebar.collapsed ~ .reports-container {
+    margin-left: 70px;
+  }
+}
+
+@media (max-width: 768px) {
+  .reports-container {
+    margin-left: 80px; /* icon rail always visible */
+    padding: 16px;
+  }
+
+  .reports-container table,
+  .reports-container thead {
+    display: block;
+  }
+
+  .reports-container tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 8px 0;
+  }
+
+  .reports-container th,
+  .reports-container td {
+    padding: 8px;
+    font-size: 13px;
+  }
+
+  .reports-container th {
+    display: none; /* hide header row on mobile */
+  }
+
+  .reports-container td {
+    border: none;
+    position: relative;
+    padding-left: 50%;
+  }
+
+  .reports-container td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 16px;
+    font-weight: 600;
+    color: #374151;
+  }
+}
+
+@media (max-width: 480px) {
+  .reports-container {
+    margin-left: 70px;
+    padding: 12px;
+  }
+
+  .reports-container h2 {
+    font-size: 18px;
+  }
+
+  .reports-container button {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+
+  .reports-container td {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,64 @@
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.dashboard-content {
+  flex: 1;
+  padding: 1rem;
+}
+
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  background: #f4f6f9;
+}
+
+
+.dashboard-content {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+/* ============================= */
+/* Dashboard Layout */
+/* ============================= */
+.dashboard {
+  display: flex;
+}
+
+/* Main content always respects icon rail */
+.main-content {
+  flex: 1;
+  margin-left: 60px; /* leave space for fixed icons rail */
+  padding: 20px;
+  transition: margin-left 0.3s ease;
+  background-color: #f9fafb;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Cards / sections */
+.card {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 80px; /* still respect icon rail */
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    margin-left: 80px;
+    padding: 10px;
+  }
+}
